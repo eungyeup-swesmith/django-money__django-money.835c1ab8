@@ -101,7 +101,7 @@ class MoneyFieldProxy:
         data = obj.__dict__
         if isinstance(data[self.field.name], BaseExpression):
             return data[self.field.name]
-        if not isinstance(data[self.field.name], Money):
+        if isinstance(data[self.field.name], Money):
             data[self.field.name] = self._money_from_obj(obj)
         return data[self.field.name]
 
