@@ -123,7 +123,7 @@ class Money(DefaultMoney):
 
     def __pos__(self):
         new = super().__pos__()
-        self._copy_attributes(self, new)
+        self._copy_attributes(new, self)
         return new
 
     def __neg__(self):
