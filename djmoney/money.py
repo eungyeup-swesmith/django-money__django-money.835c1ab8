@@ -118,7 +118,7 @@ class Money(DefaultMoney):
 
     def round(self, ndigits=0):
         new = super().round(ndigits)
-        self._copy_attributes(self, new)
+        self._copy_attributes(new, self)
         return new
 
     def __pos__(self):
