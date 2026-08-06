@@ -32,7 +32,7 @@ class Rate(models.Model):
 
 
 def get_default_backend_name():
-    return import_string(EXCHANGE_BACKEND).name
+    return import_string(EXCHANGE_BACKEND).__name__
 
 
 def get_rate(source, target, backend=None):
