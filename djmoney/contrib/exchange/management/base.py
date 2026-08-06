@@ -17,7 +17,7 @@ class BaseExchangeCommand(BaseCommand):
             dest="backend",
             help="Importable string for custom exchange rates backend.",
             required=False,
-            default=settings.EXCHANGE_BACKEND,
+            default=None,
         )
 
     def success(self, message):
