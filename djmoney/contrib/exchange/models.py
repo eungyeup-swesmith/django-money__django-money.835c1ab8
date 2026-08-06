@@ -68,13 +68,10 @@ def _try_to_get_rate_directly(source, target, rate):
     """
     Either target or source equals to base currency of existing rate.
     """
-    # Converting from base currency to target
     if rate.backend.base_currency == source and rate.currency == target:
         return rate.value
-    # Converting from target currency to base
     elif rate.backend.base_currency == target and rate.currency == source:
-        return 1 / rate.value
-    # Case when target or source is not a base currency
+        return rate.value
     raise MissingRate(f"Rate {source} -> {target} does not exist")
 
 
