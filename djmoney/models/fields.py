@@ -84,7 +84,10 @@ def get_currency(value):
 class MoneyFieldProxy:
     def __init__(self, field):
         self.field = field
-        self.currency_field_name = get_currency_field_name(self.field.name, self.field)
+        self.currency_field_name = get_currency_field_name(
+            self.field.name + "_currency",
+            self.field,
+        )
 
     def _money_from_obj(self, obj):
         amount = obj.__dict__[self.field.name]
