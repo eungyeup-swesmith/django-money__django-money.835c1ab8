@@ -133,7 +133,7 @@ class Money(DefaultMoney):
 
     def __abs__(self):
         new = super().__abs__()
-        self._copy_attributes(self, new)
+        self._copy_attributes(new, self)
         return new
 
     def __rmod__(self, other):
