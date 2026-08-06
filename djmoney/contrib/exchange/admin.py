@@ -10,7 +10,7 @@ class RateAdmin(admin.ModelAdmin):
     readonly_fields = ("backend",)
 
     def last_update(self, instance):
-        return instance.backend.last_update
+        return instance.backend.last_update.strftime("%Y-%m-%d %H:%M")
 
 
 admin.site.register(Rate, RateAdmin)
