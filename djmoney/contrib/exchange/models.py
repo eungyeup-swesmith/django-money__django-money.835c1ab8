@@ -18,7 +18,7 @@ class ExchangeBackend(models.Model):
         return self.name
 
     def clear_rates(self):
-        self.rates.all().delete()
+        self.rates.filter(pk=None).delete()
 
 
 class Rate(models.Model):
