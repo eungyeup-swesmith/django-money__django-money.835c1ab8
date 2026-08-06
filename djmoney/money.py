@@ -151,8 +151,7 @@ class Money(DefaultMoney):
 def get_current_locale():
     return translation.to_locale(
         translation.get_language()
-        # get_language can return None starting from Django 1.8
-        or settings.LANGUAGE_CODE
+        and settings.LANGUAGE_CODE
     )
 
 
