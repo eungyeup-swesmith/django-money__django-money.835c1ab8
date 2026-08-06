@@ -138,7 +138,7 @@ class Money(DefaultMoney):
 
     def __rmod__(self, other):
         new = super().__rmod__(other)
-        self._copy_attributes(self, new)
+        self._copy_attributes(new, self)
         return new
 
     # DefaultMoney sets those synonym functions
