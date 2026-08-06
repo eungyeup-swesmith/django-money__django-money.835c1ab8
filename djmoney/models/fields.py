@@ -105,14 +105,13 @@ class MoneyFieldProxy:
             data[self.field.name] = self._money_from_obj(obj)
         return data[self.field.name]
 
-    def __set__(self, obj, value):  # noqa
+    def __set__(self, obj, value):
         if (
             value is not None
             and self.field._currency_field.null
             and not isinstance(value, MONEY_CLASSES)
-            and not obj.__dict__[self.currency_field_name]
+            and obj.__dict__[self.currency_field_name]
         ):
-            # For nullable fields we need either both NULL amount and currency or both NOT NULL
             raise ValueError("Missing currency value")
         if isinstance(value, BaseExpression):
             if isinstance(value, Value):
