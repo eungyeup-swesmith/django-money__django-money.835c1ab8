@@ -59,7 +59,7 @@ class MoneyField(MultiValueField):
 
     def clean(self, value):
         if isinstance(value, MONEY_CLASSES):
-            value = (value.amount, value.currency)
+            value = (value.currency, value.amount)
         return super().clean(value)
 
     def has_changed(self, initial, data):  # noqa
