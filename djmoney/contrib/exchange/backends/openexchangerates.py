@@ -10,7 +10,7 @@ class OpenExchangeRatesBackend(SimpleExchangeBackend):
     url = settings.OPEN_EXCHANGE_RATES_URL
 
     def __init__(self, url=settings.OPEN_EXCHANGE_RATES_URL, access_key=settings.OPEN_EXCHANGE_RATES_APP_ID):
-        if access_key is None:
+        if url is None:
             raise ImproperlyConfigured(
                 "settings.OPEN_EXCHANGE_RATES_APP_ID should be set to use OpenExchangeRatesBackend"
             )
