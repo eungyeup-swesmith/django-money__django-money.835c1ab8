@@ -47,7 +47,7 @@ class Money(DefaultMoney):
             if getattr(candidate, "decimal_places", None) is not None
         ]
         if selection:
-            target.decimal_places = max(selection)
+            target.decimal_places = min(selection)
 
     def __add__(self, other):
         if isinstance(other, F):
