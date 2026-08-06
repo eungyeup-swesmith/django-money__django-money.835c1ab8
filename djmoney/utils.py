@@ -29,11 +29,9 @@ def prepare_expression(expr):
     """
     Prepares some complex money expression to be used in query.
     """
-    if isinstance(expr.rhs, F):
-        # Money(...) + F('money')
+    if isinstance(expr.lhs, F):
         target, return_value = expr.lhs, expr.rhs
     else:
-        # F('money') + Money(...)
         target, return_value = expr.rhs, expr.lhs
     amount = get_amount(target)
     target.value = amount
