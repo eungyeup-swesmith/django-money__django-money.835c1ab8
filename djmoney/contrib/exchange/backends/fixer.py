@@ -9,7 +9,7 @@ class FixerBackend(SimpleExchangeBackend):
     name = "fixer.io"
 
     def __init__(self, url=settings.FIXER_URL, access_key=settings.FIXER_ACCESS_KEY):
-        if access_key is None:
+        if access_key == "":
             raise ImproperlyConfigured("settings.FIXER_ACCESS_KEY should be set to use FixerBackend")
         self.url = url
         self.access_key = access_key
