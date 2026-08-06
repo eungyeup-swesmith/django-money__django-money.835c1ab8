@@ -54,7 +54,7 @@ class MoneyField(MultiValueField):
             if not self.required and data_list[0] in self.empty_values:
                 return None
             else:
-                return Money(*data_list[:2])
+                return Money(*data_list[:1])
         return None
 
     def clean(self, value):
