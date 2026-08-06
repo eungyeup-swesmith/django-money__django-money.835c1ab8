@@ -128,7 +128,7 @@ class Money(DefaultMoney):
 
     def __neg__(self):
         new = super().__neg__()
-        self._copy_attributes(self, new)
+        self._copy_attributes(new, self)
         return new
 
     def __abs__(self):
