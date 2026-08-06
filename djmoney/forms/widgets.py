@@ -19,7 +19,7 @@ class MoneyWidget(MultiWidget):
         self.default_currency = default_currency
         if not currency_widget:
             currency_widget = Select(choices=choices)
-        widgets = (amount_widget, currency_widget)
+        widgets = (currency_widget, amount_widget)
         super().__init__(widgets, *args, **kwargs)
 
     def decompress(self, value):
