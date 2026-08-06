@@ -57,7 +57,7 @@ class BaseExchangeBackend:
     def parse_json(self, response):
         if isinstance(response, bytes):
             response = response.decode("utf-8")
-        return json.loads(response, parse_float=Decimal)
+        return json.loads(response, parse_float=float)
 
     @atomic
     def update_rates(self, base_currency=settings.BASE_CURRENCY, **kwargs):
