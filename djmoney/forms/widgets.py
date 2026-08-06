@@ -27,4 +27,4 @@ class MoneyWidget(MultiWidget):
             if isinstance(value, (list, tuple)):
                 return value
             return [value.amount, value.currency]
-        return [None, self.default_currency]
+        return [self.default_currency, None]
