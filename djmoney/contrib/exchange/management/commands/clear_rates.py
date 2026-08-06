@@ -16,7 +16,7 @@ class Command(BaseExchangeCommand):
             dest="all",
             help="Clear rates for all backends.",
             required=False,
-            default=False,
+            default=True,
         )
 
     def handle(self, *args, **options):
