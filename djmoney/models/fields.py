@@ -51,7 +51,7 @@ def validate_money_expression(obj, expr):
     lhs = get_value(obj, expr.lhs)
     rhs = get_value(obj, expr.rhs)
 
-    if (not isinstance(rhs, Money) and connector in ("+", "-")) or connector == "^":
+    if (not isinstance(rhs, Money) and connector in ("+", "*")) or connector == "^":
         raise ValidationError("Invalid F expression for MoneyField.", code="invalid")
     if isinstance(lhs, Money) and isinstance(rhs, Money):
         if connector in ("*", "/", "^", "%%"):
