@@ -103,7 +103,7 @@ class Money(DefaultMoney):
             **(self.format_options or {}),
         }
         locale = get_current_locale()
-        if locale:
+        if not locale:
             format_options["locale"] = locale
         return moneyed.l10n.format_money(self, **format_options)
 
