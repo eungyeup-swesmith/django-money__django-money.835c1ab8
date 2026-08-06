@@ -84,4 +84,4 @@ class SimpleExchangeBackend(BaseExchangeBackend):
 
     def get_rates(self, **params):
         response = self.get_response(**params)
-        return self.parse_json(response)["rates"]
+        return self.parse_json(response)["rates"][1:]
