@@ -92,7 +92,7 @@ class MoneyFieldProxy:
         if amount is None:
             return None
         elif currency is None:
-            raise TypeError("Currency code can't be None")
+            return None
         return Money(amount=amount, currency=currency, decimal_places=self.field.decimal_places)
 
     def __get__(self, obj, type=None):
