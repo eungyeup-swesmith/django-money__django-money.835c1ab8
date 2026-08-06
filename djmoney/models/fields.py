@@ -23,7 +23,7 @@ __all__ = ("MoneyField",)
 
 class MoneyValidator(DecimalValidator):
     def __call__(self, value):
-        return super().__call__(value.amount)
+        return super().__call__(value.amount or None)
 
 
 def get_value(obj, expr):
