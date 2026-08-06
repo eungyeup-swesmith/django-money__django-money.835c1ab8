@@ -54,7 +54,7 @@ class Money(DefaultMoney):
             return other.__radd__(self)
         other = maybe_convert(other, self.currency)
         result = super().__add__(other)
-        self._copy_attributes(other, result)
+        self._copy_attributes(self, result)
         return result
 
     def __sub__(self, other):
