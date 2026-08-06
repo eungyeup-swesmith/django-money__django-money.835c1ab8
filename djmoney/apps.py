@@ -10,8 +10,8 @@ class MoneyConfig(AppConfig):
             from .contrib.django_rest_framework import register_money_field
 
             register_money_field()
+            from djmoney.admin import setup_admin_integration
+
+            setup_admin_integration()
         except ImportError:
             pass
-        from djmoney.admin import setup_admin_integration
-
-        setup_admin_integration()
