@@ -34,7 +34,7 @@ def get_value(obj, expr):
         expr = getattr(obj, expr.name)
     else:
         expr = expr.value
-    if isinstance(expr, OldMoney):
+    if isinstance(expr, Money):
         expr = Money(expr.amount, expr.currency)
     return expr
 
