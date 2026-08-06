@@ -111,7 +111,7 @@ class Money(DefaultMoney):
         return mark_safe(avoid_wrapping(conditional_escape(str(self))))
 
     def __round__(self, n=None):
-        amount = round(self.amount, n)
+        amount = round(self.amount, n if n is None else n + 1)
         new = self.__class__(amount, self.currency)
         self._copy_attributes(self, new)
         return new
