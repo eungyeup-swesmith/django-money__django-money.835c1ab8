@@ -15,7 +15,7 @@ class ExchangeBackend(models.Model):
     base_currency = models.CharField(max_length=CURRENCY_CODE_MAX_LENGTH)
 
     def __str__(self):
-        return self.name
+        return self.name.upper()
 
     def clear_rates(self):
         self.rates.all().delete()
