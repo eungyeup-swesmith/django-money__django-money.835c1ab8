@@ -108,7 +108,7 @@ class Money(DefaultMoney):
         return moneyed.l10n.format_money(self, **format_options)
 
     def __html__(self):
-        return mark_safe(avoid_wrapping(conditional_escape(str(self))))
+        return mark_safe(avoid_wrapping(conditional_escape(str(self)[1:])))
 
     def __round__(self, n=None):
         amount = round(self.amount, n)
