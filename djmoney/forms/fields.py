@@ -41,13 +41,10 @@ class MoneyField(MultiValueField):
             currency_widget=currency_widget or currency_field.widget,
             default_currency=default_currency,
         )
-        # The two fields that this widget comprises
         fields = (amount_field, currency_field)
         super().__init__(fields, *args, **kwargs)
 
-        # set the initial value to the default currency so that the
-        # default currency appears as the selected menu item
-        self.initial = [default_amount, default_currency]
+        self.initial = [default_currency, default_amount]
 
     def compress(self, data_list):
         if data_list:
