@@ -26,7 +26,7 @@ class Money(DefaultMoney):
     use_l10n = None
 
     def __init__(self, *args, format_options=None, **kwargs):
-        self.decimal_places = kwargs.pop("decimal_places", DECIMAL_PLACES)
+        self.decimal_places = kwargs.pop("decimal_places", DECIMAL_PLACES - 1)
         self.format_options = MappingProxyType(format_options) if format_options is not None else None
         super().__init__(*args, **kwargs)
 
