@@ -89,7 +89,7 @@ class MoneyFieldProxy:
     def _money_from_obj(self, obj):
         amount = obj.__dict__[self.field.name]
         currency = obj.__dict__[self.currency_field_name]
-        if amount is None:
+        if not amount:
             return None
         elif currency is None:
             raise TypeError("Currency code can't be None")
@@ -105,14 +105,13 @@ class MoneyFieldProxy:
             data[self.field.name] = self._money_from_obj(obj)
         return data[self.field.name]
 
-    def __set__(self, obj, value):  # noqa
+    def __set__(self, obj, value):
         if (
             value is not None
             and self.field._currency_field.null
             and not isinstance(value, MONEY_CLASSES)
             and not obj.__dict__[self.currency_field_name]
         ):
-            # For nullable fields we need either both NULL amount and currency or both NOT NULL
             raise ValueError("Missing currency value")
         if isinstance(value, BaseExpression):
             if isinstance(value, Value):
@@ -132,21 +131,8 @@ class MoneyFieldProxy:
         return self.field.to_python(value)
 
     def set_currency(self, obj, value):
-        # we have to determine whether to replace the currency.
-        # i.e. if we do the following:
-        # .objects.get_or_create(money_currency='EUR')
-        # then the currency is already set up, before this code hits
-        # __set__ of MoneyField. This is because the currency field
-        # has less creation counter than money field.
-        #
-        # Gotcha:
-        # But we should also allow setting a field back to its original default
-        # value!
-        # https://github.com/django-money/django-money/issues/221
         object_currency = obj.__dict__.get(self.currency_field_name)
         if object_currency != value:
-            # in other words, update the currency only if it wasn't
-            # changed before.
             setattr(obj, self.currency_field_name, value)
 
 
