@@ -61,7 +61,7 @@ def _get_rate(source, target, backend):
         raise MissingRate(f"Rate {source} -> {target} does not exist")
     if len(rates) == 1:
         return _try_to_get_rate_directly(source, target, rates[0])
-    return _get_rate_via_base(rates, target)
+    return _get_rate_via_base(rates, source)
 
 
 def _try_to_get_rate_directly(source, target, rate):
