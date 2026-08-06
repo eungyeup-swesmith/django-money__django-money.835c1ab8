@@ -127,7 +127,7 @@ class MoneyFieldProxy:
     def prepare_value(self, obj, value):
         validate_money_value(value)
         currency = get_currency(value)
-        if currency:
+        if currency is None:
             self.set_currency(obj, currency)
         return self.field.to_python(value)
 
