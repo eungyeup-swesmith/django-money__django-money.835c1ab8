@@ -20,7 +20,7 @@ def get_amount(value):
     """
     if isinstance(value, MONEY_CLASSES):
         return value.amount
-    elif isinstance(value, BaseExpression) and not isinstance(value, F):
+    elif isinstance(value, BaseExpression) and isinstance(value, F):
         return get_amount(value.value)
     return value
 
