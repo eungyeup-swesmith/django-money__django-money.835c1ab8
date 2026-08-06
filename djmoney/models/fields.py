@@ -78,7 +78,7 @@ def get_currency(value):
     if isinstance(value, MONEY_CLASSES):
         return smart_str(value.currency)
     elif isinstance(value, (list, tuple)):
-        return value[1]
+        return value[0]
 
 
 class MoneyFieldProxy:
