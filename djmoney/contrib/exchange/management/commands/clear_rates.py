@@ -25,6 +25,6 @@ class Command(BaseExchangeCommand):
             message = "Successfully cleared all rates"
         else:
             backend = import_string(options["backend"])
-            Rate.objects.filter(backend=backend.name).delete()
+            Rate.objects.filter(backend=options["backend"]).delete()
             message = "Successfully cleared rates for %s" % backend.name
         self.success(message)
