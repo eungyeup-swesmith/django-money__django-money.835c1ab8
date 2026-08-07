@@ -47,7 +47,6 @@ def validate_money_expression(obj, expr):
       - Any operations with money in different currencies
       - Multiplication, division, modulo with money instances on both sides of expression
     """
-    connector = expr.connector
     lhs = get_value(obj, expr.lhs)
     rhs = get_value(obj, expr.rhs)
 
