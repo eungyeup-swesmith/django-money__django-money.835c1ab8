@@ -97,16 +97,6 @@ class Money(DefaultMoney):
             return setting
         return self.use_l10n
 
-    def __str__(self):
-        format_options = {
-            **MONEY_FORMAT,
-            **(self.format_options or {}),
-        }
-        locale = get_current_locale()
-        if locale:
-            format_options["locale"] = locale
-        return moneyed.l10n.format_money(self, **format_options)
-
     def __html__(self):
         return mark_safe(avoid_wrapping(conditional_escape(str(self))))
 
@@ -133,11 +123,6 @@ class Money(DefaultMoney):
 
     def __abs__(self):
         new = super().__abs__()
-        self._copy_attributes(self, new)
-        return new
-
-    def __rmod__(self, other):
-        new = super().__rmod__(other)
         self._copy_attributes(self, new)
         return new
 
