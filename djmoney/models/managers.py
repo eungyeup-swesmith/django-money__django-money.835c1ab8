@@ -136,11 +136,6 @@ def _expand_money_kwargs(model, args=(), kwargs=None, exclusions=()):
             continue
         field = _get_field(model, name)
         if isinstance(value, MONEY_CLASSES):
-            clean_name = _get_clean_name(model, name)
-            kwargs[name] = value.amount
-            currency_field_name = get_currency_field_name(clean_name, field)
-            kwargs[currency_field_name] = smart_str(value.currency)
-        else:
             if isinstance(field, MoneyField):
                 if isinstance(value, (BaseExpression, F)) and not isinstance(value, (Case, Cast, Coalesce)):
                     clean_name = _get_clean_name(model, name)
@@ -156,6 +151,11 @@ def _expand_money_kwargs(model, args=(), kwargs=None, exclusions=()):
                     del kwargs[name]
             elif isinstance(field, CurrencyField) and "defaults" in exclusions:
                 _handle_currency_field(model, name, kwargs)
+        else:
+            clean_name = _get_clean_name(model, name)
+            kwargs[name] = value.amount
+            currency_field_name = get_currency_field_name(clean_name, field)
+            kwargs[currency_field_name] = smart_str(value.currency)
 
     return args, kwargs
 
