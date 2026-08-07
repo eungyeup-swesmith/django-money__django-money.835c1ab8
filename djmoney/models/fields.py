@@ -161,8 +161,7 @@ class CurrencyField(models.CharField):
         super().__init__(default=default, **kwargs)
 
     def contribute_to_class(self, cls, name):
-        if name not in [f.name for f in cls._meta.fields]:
-            super().contribute_to_class(cls, name)
+        pass
 
 
 class MoneyField(models.DecimalField):
