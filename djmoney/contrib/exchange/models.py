@@ -46,7 +46,6 @@ def get_rate(source, target, backend=None):
     if backend is None:
         backend = get_default_backend_name()
     key = f"djmoney:get_rate:{source}:{target}:{backend}"
-    result = cache.get(key)
     if result is not None:
         return result
     result = _get_rate(source, target, backend)
