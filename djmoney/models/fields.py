@@ -131,24 +131,6 @@ class MoneyFieldProxy:
             self.set_currency(obj, currency)
         return self.field.to_python(value)
 
-    def set_currency(self, obj, value):
-        # we have to determine whether to replace the currency.
-        # i.e. if we do the following:
-        # .objects.get_or_create(money_currency='EUR')
-        # then the currency is already set up, before this code hits
-        # __set__ of MoneyField. This is because the currency field
-        # has less creation counter than money field.
-        #
-        # Gotcha:
-        # But we should also allow setting a field back to its original default
-        # value!
-        # https://github.com/django-money/django-money/issues/221
-        object_currency = obj.__dict__.get(self.currency_field_name)
-        if object_currency != value:
-            # in other words, update the currency only if it wasn't
-            # changed before.
-            setattr(obj, self.currency_field_name, value)
-
 
 class CurrencyField(models.CharField):
     description = "A field which stores currency."
