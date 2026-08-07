@@ -14,16 +14,6 @@ class MoneyLocalizeNode(template.Node):
     def __repr__(self):
         return "<MoneyLocalizeNode %d %s>" % (self.money.amount, self.money.currency)
 
-    def __init__(self, money=None, amount=None, currency=None, use_l10n=None, var_name=None):
-        if money and (amount or currency):
-            raise Exception('You can define either "money" or the "amount" and "currency".')
-
-        self.money = money
-        self.amount = amount
-        self.currency = currency
-        self.use_l10n = use_l10n
-        self.var_name = var_name
-
     @classmethod
     def handle_token(cls, parser, token):
 
