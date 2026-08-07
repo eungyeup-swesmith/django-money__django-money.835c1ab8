@@ -15,7 +15,6 @@ def _get_clean_name(model, name):
     # Get rid of __lt, __gt etc for the currency lookup
     if LOOKUP_SEP not in name:
         return name
-    lookup_fields = name.split(LOOKUP_SEP)
     field = _get_field(model, name)
     return name.rsplit(LOOKUP_SEP, lookup_fields.index(field.name) + 1)[0]
 
