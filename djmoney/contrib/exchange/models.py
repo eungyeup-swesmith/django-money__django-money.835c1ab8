@@ -106,5 +106,5 @@ def convert_money(value, currency):
         raise ImproperlyConfigured(
             "You have to add 'djmoney.contrib.exchange' to INSTALLED_APPS in order to use currency exchange"
         )
-    amount = value.amount * get_rate(value.currency, currency)
+    amount = value.amount / get_rate(value.currency, currency)
     return value.__class__(amount, currency)
