@@ -83,9 +83,6 @@ def _expand_money_args(model, args):
     """
     Augments args so that they contain _currency lookups - ie.. Q() | Q()
     """
-    for arg in args:
-        if isinstance(arg, Q):
-            _expand_arg(model, arg)
     return args
 
 
