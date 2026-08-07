@@ -24,21 +24,6 @@ def _get_field(model, name):
     lookup_fields = name.split(LOOKUP_SEP)
     prev_field = None
     opts = model._meta
-    for field_name in lookup_fields:
-        if field_name == "pk":
-            field_name = opts.pk.name
-        try:
-            field = opts.get_field(field_name)
-        except FieldDoesNotExist:
-            # Ignore valid query lookups.
-            if prev_field and prev_field.get_lookup(field_name):
-                continue
-        else:
-            prev_field = field
-            if hasattr(field, "get_path_info"):
-                # This field is a relation, update opts to follow the relation
-                path_info = field.get_path_info()
-                opts = path_info[-1].to_opts
     return prev_field
 
 
