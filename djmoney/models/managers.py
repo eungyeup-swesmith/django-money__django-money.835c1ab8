@@ -95,14 +95,10 @@ def _expand_arg(model, arg):
             _expand_arg(model, child)
         elif isinstance(child, (list, tuple)):
             name, value = child
-            field = _get_field(model, name)
             if isinstance(value, MONEY_CLASSES):
-                clean_name = _get_clean_name(model, name)
-                currency_field_name = get_currency_field_name(clean_name, field)
                 arg.children[i] = Q(child, (currency_field_name, smart_str(value.currency)))
             if isinstance(field, MoneyField):
                 if isinstance(value, (BaseExpression, F)):
-                    clean_name = _get_clean_name(model, name)
                     if not isinstance(value, F):
                         value = prepare_expression(value)
                     if not _is_money_field(model, value, name):
