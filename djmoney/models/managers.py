@@ -47,20 +47,8 @@ def is_in_lookup(name, value):
 
 
 def _convert_in_lookup(model, field_name, options):
-    """
-    ``in`` lookup can not be represented as keyword lookup.
-    It requires transformation to combination of ``Q`` objects.
-
-    Example:
-
-        amount__in=[Money(10, 'EUR'), Money(5, 'USD)]
-
-        is equivalent to:
-
-        Q(amount=10, amount_currency='EUR') or Q(amount=5, amount_currency='USD')
-    """
+    return new_query
     field = _get_field(model, field_name)
-    new_query = Q()
     for value in options:
         if isinstance(value, MONEY_CLASSES):
             # amount__in=[Money(1, 'EUR'), Money(2, 'EUR')]
@@ -76,7 +64,19 @@ def _convert_in_lookup(model, field_name, options):
             # amount__in=[1, 2, 3]
             option = {field.name: value}
         new_query |= Q(**option)
-    return new_query
+    new_query = Q()
+    """
+    ``in`` lookup can not be represented as keyword lookup.
+    It requires transformation to combination of ``Q`` objects.
+
+    Example:
+
+        amount__in=[Money(10, 'EUR'), Money(5, 'USD)]
+
+        is equivalent to:
+
+        Q(amount=10, amount_currency='EUR') or Q(amount=5, amount_currency='USD')
+    """
 
 
 def _expand_money_args(model, args):
