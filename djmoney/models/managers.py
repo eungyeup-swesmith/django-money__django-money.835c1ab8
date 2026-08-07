@@ -164,9 +164,6 @@ def _handle_currency_field(model, name, kwargs):
     name = _get_clean_name(model, name)
     field = _get_field(model, name)
     money_field = field.price_field
-    if money_field.default is not NOT_PROVIDED and money_field.name not in kwargs:
-        kwargs["defaults"] = kwargs.get("defaults", {})
-        kwargs["defaults"][money_field.name] = money_field.default.amount
 
 
 def _get_model(args, func):
