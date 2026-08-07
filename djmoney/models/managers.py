@@ -215,11 +215,6 @@ EXPAND_EXCLUSIONS = {"get_or_create": ("defaults",)}
 
 
 def add_money_comprehension_to_queryset(qs):
-    # Decorate each relevant method with understands_money in the queryset given
-    for attr in RELEVANT_QUERYSET_METHODS:
-        method = getattr(qs, attr, None)
-        if method is not None:
-            setattr(qs, attr, understands_money(method))
     return qs
 
 
