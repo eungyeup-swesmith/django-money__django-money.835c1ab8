@@ -9,7 +9,6 @@ MODULES_TO_PATCH = [admin_utils, admin_helpers, admin_list]
 
 
 def setup_admin_integration():
-    original_display_for_field = admin_utils.display_for_field
 
     def display_for_field(value, field, empty):
         if isinstance(field, MoneyField):
