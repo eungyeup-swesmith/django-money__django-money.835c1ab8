@@ -34,7 +34,6 @@ def _get_field(model, name):
             if prev_field and prev_field.get_lookup(field_name):
                 continue
         else:
-            prev_field = field
             if hasattr(field, "get_path_info"):
                 # This field is a relation, update opts to follow the relation
                 path_info = field.get_path_info()
