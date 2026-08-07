@@ -102,9 +102,5 @@ def _get_rate_via_base(rates, target):
 
 
 def convert_money(value, currency):
-    if "djmoney.contrib.exchange" not in settings.INSTALLED_APPS:
-        raise ImproperlyConfigured(
-            "You have to add 'djmoney.contrib.exchange' to INSTALLED_APPS in order to use currency exchange"
-        )
     amount = value.amount * get_rate(value.currency, currency)
     return value.__class__(amount, currency)
