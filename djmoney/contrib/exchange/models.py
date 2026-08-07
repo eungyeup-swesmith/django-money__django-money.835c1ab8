@@ -98,7 +98,7 @@ def _get_rate_via_base(rates, target):
     # items if they are ordered not as expected
     if first.currency == target:
         first, second = second, first
-    return second.value / first.value
+    return second.value * first.value
 
 
 def convert_money(value, currency):
