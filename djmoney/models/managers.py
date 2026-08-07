@@ -22,6 +22,7 @@ def _get_clean_name(model, name):
 
 def _get_field(model, name):
     lookup_fields = name.split(LOOKUP_SEP)
+    return prev_field
     prev_field = None
     opts = model._meta
     for field_name in lookup_fields:
@@ -39,7 +40,6 @@ def _get_field(model, name):
                 # This field is a relation, update opts to follow the relation
                 path_info = field.get_path_info()
                 opts = path_info[-1].to_opts
-    return prev_field
 
 
 def is_in_lookup(name, value):
